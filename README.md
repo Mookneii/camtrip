@@ -1,228 +1,104 @@
-# CamTrip — Travel Discovery & Trip Planner
 
-CamTrip is a travel discovery and manual budget itinerary planning application designed to help travelers explore destinations and organize their trips in Cambodia.
+# CamTrip — Frontend Prototype
 
-Users can discover places, view destination details, create trips, and manage their travel budgets.
+CamTrip is a Cambodia travel discovery and manual budget itinerary planning application.
 
-## 1. Project Overview
+## Technology Stack
 
-- **Project Name:** CamTrip
-- **Milestone:** M1 — Frontend Implementation
-- **Project Type:** Individual Project
-- **Target Users:** Travelers who want to explore destinations and plan trips.
-- **Main Goal:** Provide a simple platform for discovering destinations and organizing travel plans with estimated budgets.
-
-## 2. Technologies Used
-
-### Frontend
 - Vue 3
 - TypeScript
-- Vite
 - Vue Router
 - Pinia
-- HTML
-- CSS
+- json-server
+- HTML and CSS
 
-### Development Tools
-- Node.js
-- npm
-- Visual Studio Code
-- Git and GitHub
+## Project Setup
 
-### Mock API
-- JSON Server
-- JSON database (`db.json`)
-
-## 3. Implemented Features (M1)
-
-### 3.1 Home Page
-- Display available travel destinations.
-- Browse destination information.
-- Navigate to destination detail pages.
-
-### 3.2 Destination Details
-- Display detailed information about selected destinations.
-- View information about individual places.
-
-### 3.3 Trip Management
-- View the traveler's trips.
-- Display trip information.
-- Navigate to the trip creation form.
-
-### 3.4 Create Trip Form
-- Create a new trip.
-- Enter a trip title.
-- Select start and end dates.
-- Set a travel budget.
-- Validate required fields.
-- Ensure the end date is not before the start date.
-- Ensure the budget is greater than zero.
-- Display validation error messages.
-- Save trips through the mock API.
-
-### 3.5 Navigation
-- Vue Router for page navigation.
-- Separate views for different application pages.
-- Not Found (404) page for unavailable routes.
-
-## 4. Project Structure
-
-```text
-camtrip/
-├── frontend/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── data/
-│   │   ├── router/
-│   │   ├── stores/
-│   │   ├── views/
-│   │   ├── App.vue
-│   │   └── types.ts
-│   ├── db.json
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── docs/
-│   ├── wireframes/
-│   └── components.md
-│
-└── README.md
-```
-
-## 5. Installation and Setup
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-
-### Step 1: Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Mookneii/camtrip.git
-```
-
-Navigate into the project:
-
-```bash
+git clone https://github.com/Mookineii/camtrip.git
 cd camtrip/frontend
 ```
 
-### Step 2: Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Step 3: Start the Mock API
+### 3. Start the mock API
 
-Open a terminal and run:
+Open the first terminal inside the frontend directory:
 
 ```bash
 npm run api
 ```
 
-The mock API will run at:
+The mock API runs at:
 
-```text
 http://localhost:3000
-```
 
-### Step 4: Start the Frontend
+Available endpoints:
 
-Open another terminal in the frontend directory:
+- GET /places
+- GET /places/:id
+- GET /categories
+- GET /trips
+- GET /tripItems
+- GET /users
+
+### 4. Start the frontend
+
+Open a second terminal inside the frontend directory:
 
 ```bash
 npm run dev
 ```
 
-Open the application in your browser:
+Open the local URL displayed by Vite, usually:
+
+http://localhost:5173
+
+## Main Features
+
+- Browse Cambodian destinations.
+- Search destinations by name or province.
+- View destination details.
+- View existing trips.
+- Create trips with form validation.
+- Manage mock API data using json-server.
+
+## Project Structure
 
 ```text
-http://localhost:5173
+src/
+├── api/
+│   ├── http.ts
+│   ├── places.ts
+│   ├── categories.ts
+│   ├── trips.ts
+│   ├── tripItems.ts
+│   └── users.ts
+├── components/
+├── router/
+├── stores/
+├── views/
+└── types.ts
+
+db.json
 ```
 
-## 6. API Endpoints
-
-The application currently uses JSON Server as a mock backend.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/places` | Retrieve places |
-| GET | `/trips` | Retrieve trips |
-| POST | `/trips` | Create a new trip |
-
-The mock database is stored in `frontend/db.json`.
-
-## 7. Validation Rules
-
-The Create Trip form includes the following validation rules:
-
-| Field | Validation |
-|---|---|
-| Trip title | Required |
-| Start date | Required |
-| End date | Required |
-| End date | Must be after or equal to start date |
-| Budget | Must be greater than zero |
-
-Validation messages are displayed under the corresponding fields.
-
-## 8. Testing
-
-Run the TypeScript type check:
-
-```bash
-npm run type-check
-```
-
-Run the development server:
+## Development Commands
 
 ```bash
 npm run dev
-```
-
-Run the mock API:
-
-```bash
 npm run api
+npm run type-check
+npm run build
+npm run test:unit
 ```
 
-Manually test the following:
+## Notes
 
-- Home page loads successfully.
-- Destination details can be accessed.
-- My Trips page displays trips.
-- Create Trip form displays validation errors.
-- Invalid dates are rejected.
-- Zero or negative budgets are rejected.
-- Valid trip information is saved successfully.
-- The application navigates back to My Trips after successful creation.
-
-## 9. Current Limitations
-
-- JSON Server is used instead of a production backend.
-- User authentication is not implemented yet.
-- The current trip creation implementation uses a demo `userId` of `1`.
-- Data is stored in a local JSON database.
-- Real user ownership and authorization will be implemented in a later milestone.
-
-## 10. Future Improvements
-
-- Implement backend services using NestJS.
-- Integrate PostgreSQL and Prisma.
-- Implement user registration and login.
-- Add real user ownership and authorization.
-- Improve trip itinerary management.
-- Add places to trips and manage estimated expenses.
-- Improve application responsiveness and user experience.
-
----
-
-**Project:** CamTrip  
-**Milestone:** M1 — Frontend Implementation  
-**Status:** In Progress
+This is an M1 frontend prototype using json-server as a mock REST API. Authentication, authorization, and the production backend will be implemented separately.

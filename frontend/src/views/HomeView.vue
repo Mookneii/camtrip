@@ -61,7 +61,7 @@ function onSelect(id: number) {
 
     <!-- Success state -->
     <template v-else-if="placesStore.loaded">
-      <div v-if="visible.length > 0" class="grid">
+      <div v-if="visible.length > 0" class="grid  ">
         <DestinationCard
           v-for="place in visible"
           :key="place.id"
