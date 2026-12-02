@@ -1,0 +1,17 @@
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: camtrip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: camtrip
+      POSTGRES_PASSWORD: camtrip_dev_password
+      POSTGRES_DB: camtrip
+    ports:
+      - "5432:5432"
+    volumes:
+      - camtrip_postgres_data:/var/lib/postgresql
+
+volumes:
+  camtrip_postgres_data:
