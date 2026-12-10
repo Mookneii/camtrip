@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { PrismaModule } from './prisma.module';
+import { CategoriesModule } from './categories/categories.module';
+import { PlacesModule } from './places/places.module';
 
 @Module({
-  imports: [],
+  imports: [PrismaModule, CategoriesModule, PlacesModule],
   controllers: [AppController],
   providers: [AppService],
 })
