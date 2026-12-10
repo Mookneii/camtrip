@@ -7,4 +7,9 @@ export interface Destination {
   description: string
   estimatedCost: number
   imageUrl: string
+  category?: {
+    id: number
+    name: string
+    description: string
+  }
 }

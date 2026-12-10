@@ -1,15 +1,15 @@
 
-import { http } from './http'
+import { backendHttp } from './http'
 import type { Destination } from '../types'
 
 export function getPlaces(): Promise<Destination[]> {
-  return http.get<Destination[]>('/places')
+  return backendHttp.get<Destination[]>('/places')
 }
 
 export function getPlaceById(id: number): Promise<Destination> {
-  return http.get<Destination>(`/places/${id}`)
+  return backendHttp.get<Destination>(`/places/${id}`)
 }
 
 export function createPlace(data: Omit<Destination, 'id'>): Promise<Destination> {
-  return http.post<Destination>('/places', data)
+  return Promise.reject(new Error('Place writes require the future ADMIN authorization API.'))
 }

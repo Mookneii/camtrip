@@ -4,6 +4,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { getPlaceById } from '../api/places'
 import type { Destination } from '../types'
+import { ApiError } from '../api/http'
 
 const route = useRoute()
 
@@ -24,8 +25,9 @@ async function fetchPlace() {
 
     place.value = await getPlaceById(id)
   } catch (err) {
-    error.value =
-      err instanceof Error ? err.message : 'Failed to load destination.'
+    error.value = err instanceof ApiError && err.status === 404
+      ? 'Destination not found.'
+      : err instanceof Error ? err.message : 'Failed to load destination.'
   } finally {
     loading.value = false
   }

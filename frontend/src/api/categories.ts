@@ -1,5 +1,5 @@
 
-import { http } from './http'
+import { backendHttp } from './http'
 
 export interface Category {
   id: number
@@ -8,9 +8,9 @@ export interface Category {
 }
 
 export function getCategories(): Promise<Category[]> {
-  return http.get<Category[]>('/categories')
+  return backendHttp.get<Category[]>('/categories')
 }
 
 export function getCategoryById(id: number): Promise<Category> {
-  return http.get<Category>(`/categories/${id}`)
+  return backendHttp.get<Category>(`/categories/${id}`)
 }
