@@ -1,0 +1,11 @@
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies and generated build output
+**/node_modules/
+**/dist/
+**/coverage/
+api/src/generated/prisma/

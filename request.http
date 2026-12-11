@@ -1,0 +1,116 @@
+@baseUrl = http://localhost:3001/api
+
+### AUTH TEMPLATES — /auth/register and /auth/login are not implemented yet.
+### Registration creates a TRAVELER account; role must not be supplied by the client.
+
+### Register a traveler (change the sample email and password before use)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Moni",
+  "email": "moni@example.com",
+  "password": "moni123"
+}
+
+### Log in with the account registered above
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "admin"
+}
+
+### List categories
+GET {{baseUrl}}/categories
+Accept: application/json
+
+### Get one category (change the ID as needed)
+GET {{baseUrl}}/categories/1
+Accept: application/json
+
+### List places
+GET {{baseUrl}}/places
+Accept: application/json
+
+### Filter places by province
+GET {{baseUrl}}/places?province=Siem%20Reap
+Accept: application/json
+
+### Filter places by category
+GET {{baseUrl}}/places?categoryId=1
+Accept: application/json
+
+### Search places
+GET {{baseUrl}}/places?search=Angkor
+Accept: application/json
+
+### Get one place (change the ID as needed)
+GET {{baseUrl}}/places/1
+Accept: application/json
+
+### ADD DATA TEMPLATES — POST routes are not enabled yet.
+### The API contract reserves category/place writes for ADMIN users.
+### After authorized POST routes are implemented, remove the leading # from a request.
+
+
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Historical Sites",
+  "description": "Historical buildings and cultural heritage."
+}
+
+# POST {{baseUrl}}/categories
+# Content-Type: application/json
+#
+# {
+#   "name": "Nature",
+#   "description": "Mountains, waterfalls and natural attractions."
+# }
+
+# POST {{baseUrl}}/categories
+# Content-Type: application/json
+#
+# {
+#   "name": "Beach",
+#   "description": "Beaches and coastal destinations."
+# }
+
+# POST {{baseUrl}}/places
+# Content-Type: application/json
+#
+# {
+#   "categoryId": 1,
+#   "name": "Angkor Wat",
+#   "province": "Siem Reap",
+#   "description": "Explore Cambodia's famous ancient temple complex.",
+#   "estimatedCost": 50,
+#   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1280px-Angkor_Wat.jpg"
+# }
+
+# POST {{baseUrl}}/places
+# Content-Type: application/json
+#
+# {
+#   "categoryId": 2,
+#   "name": "Bokor Mountain",
+#   "province": "Kampot",
+#   "description": "Enjoy beautiful mountain scenery and fresh air.",
+#   "estimatedCost": 35,
+#   "imageUrl": "https://www.flexibletourism.com/userfiles/thumbs/Seahorse.jpg"
+# }
+
+# POST {{baseUrl}}/places
+# Content-Type: application/json
+#
+# {
+#   "categoryId": 3,
+#   "name": "Kep Beach",
+#   "province": "Kep",
+#   "description": "Relax by the beach and enjoy fresh seafood.",
+#   "estimatedCost": 30,
+#   "imageUrl": "https://www.novo-monde.com/app/uploads/2023/07/kep-cambodia-2-1024x683.jpg"
+# }

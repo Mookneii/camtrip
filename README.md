@@ -1,5 +1,5 @@
 
-# CamTrip — Frontend Prototype
+# CamTrip — Cambodia Travel Discovery and Itinerary Planning
 
 CamTrip is a Cambodia travel discovery and manual budget itinerary planning application.
 
@@ -9,56 +9,77 @@ CamTrip is a Cambodia travel discovery and manual budget itinerary planning appl
 - TypeScript
 - Vue Router
 - Pinia
-- json-server
+- NestJS, Prisma 7, and PostgreSQL
+- json-server for frontend resources that have not migrated
 - HTML and CSS
 
-## Project Setup
+## Start the project
 
-### 1. Clone the repository
+### 1. Start PostgreSQL
 
-```bash
-git clone https://github.com/Mookineii/camtrip.git
-cd camtrip/frontend
+```powershell
+Copy-Item .env.example .env
+docker compose up -d postgres
 ```
 
-### 2. Install dependencies
+PostgreSQL listens on port `5432`. Replace the example password in `.env`, then set the same password in `api/.env`'s `DATABASE_URL`.
 
-```bash
-npm install
+### 2. Configure and migrate the API
+
+```powershell
+cd api
+npm.cmd install
+Copy-Item .env.example .env
+npx.cmd prisma validate
+npx.cmd prisma generate
+npx.cmd prisma migrate dev
+npm.cmd run start:dev
 ```
 
-### 3. Start the mock API
+The API runs on port `3001` and uses the contract prefix `/api`. Do not commit either `.env` file. No seed script is configured yet.
 
-Open the first terminal inside the frontend directory:
+### 3. Start json-server for remaining prototype resources
 
-```bash
-npm run api
+In another terminal, from `frontend/`:
+
+```powershell
+npm.cmd run api
 ```
 
-The mock API runs at:
+json-server continues to run at:
 
 http://localhost:3000
 
-Available endpoints:
+It serves trips, trip items, and users from `db.json`. Places and categories now come from NestJS.
 
-- GET /places
-- GET /places/:id
-- GET /categories
+### 4. Start the Vue frontend
+
+In another terminal, from `frontend/`:
+
+```powershell
+npm.cmd install
+Copy-Item .env.example .env.local
+npm.cmd run dev
+```
+
+Vite runs on port `5173`. Set `VITE_API_BASE_URL` to the NestJS origin if needed (default `http://localhost:3001`).
+
+## Implemented API endpoints
+
+- `GET /api/categories`
+- `GET /api/categories/:id`
+- `GET /api/places` (optional `province`, `categoryId`, and `search` filters)
+- `GET /api/places/:id`
+
+Place responses include category information. Place writes remain unavailable until ADMIN authorization is implemented.
+
+## Frontend prototype resources
+
+The old json-server (port 3000) continues to serve:
+
 - GET /trips
 - GET /tripItems
 - GET /users
-
-### 4. Start the frontend
-
-Open a second terminal inside the frontend directory:
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed by Vite, usually:
-
-http://localhost:5173
 
 ## Main Features
 
@@ -92,13 +113,11 @@ db.json
 ## Development Commands
 
 ```bash
-npm run dev
-npm run api
-npm run type-check
-npm run build
-npm run test:unit
+npm.cmd run dev
+npm.cmd run api
+npm.cmd run type-check
+npm.cmd run build
+npm.cmd run test:unit
 ```
 
-## Notes
-
-This is an M1 frontend prototype using json-server as a mock REST API. Authentication, authorization, and the production backend will be implemented separately.
+Authentication, authorization, and the remaining API resources are future M2 work.

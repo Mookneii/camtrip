@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: camtrip
-      POSTGRES_PASSWORD: camtrip_dev_password
+      POSTGRES_PASSWORD: cf057abc49f88a8015b9be230442e3a747ab6872cb44e05f6e7b9806b814b451
       POSTGRES_DB: camtrip
     ports:
       - "5432:5432"
