@@ -68,10 +68,14 @@ Vite runs on port `5173`. Set `VITE_API_BASE_URL` to the NestJS origin if needed
 
 - `GET /api/categories`
 - `GET /api/categories/:id`
+- `POST /api/categories`
 - `GET /api/places` (optional `province`, `categoryId`, and `search` filters)
 - `GET /api/places/:id`
+- `POST /api/places`
+- `POST /api/auth/register` (creates a TRAVELER account)
+- `POST /api/auth/login` (checks credentials and returns the account profile)
 
-Place responses include category information. Place writes remain unavailable until ADMIN authorization is implemented.
+Place responses include category information. Category and place POST requests write to PostgreSQL. Use the examples in `request.http`; create a category before adding a place that refers to its ID. Passwords are stored as scrypt hashes.
 
 ## Frontend prototype resources
 

@@ -1,12 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma.service';
+import { CreatePlaceDto } from './dto/create-place.dto';
 
 export interface PlaceFilters { province?: string; categoryId?: number; search?: string }
 
 @Injectable()
 export class PlacesService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async create(data: CreatePlaceDto) {
+    const place = await this.prisma.place.create({ data, include: { category: true } });
+    return { ...place, estimatedCost: Number(place.estimatedCost) };
+  }
 
   async findAll(filters: PlaceFilters = {}) {
     const where: Prisma.PlaceWhereInput = {};
