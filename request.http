@@ -24,7 +24,7 @@ GET {{baseUrl}}/categories
 Accept: application/json
 
 ### Get one category (change the ID as needed)
-GET {{baseUrl}}/categories/1
+GET {{baseUrl}}/categories
 Accept: application/json
 
 ### List places
@@ -44,7 +44,7 @@ GET {{baseUrl}}/places?search=Angkor
 Accept: application/json
 
 ### Get one place (change the ID as needed)
-GET {{baseUrl}}/places/1
+GET {{baseUrl}}/places/3
 Accept: application/json
 
 ### Add category data
@@ -89,4 +89,202 @@ Content-Type: application/json
   "description": "Enjoy beautiful mountain scenery and fresh air.",
   "estimatedCost": 35,
   "imageUrl": "https://www.flexibletourism.com/userfiles/thumbs/Seahorse.jpg"
+}
+
+### Category 1: Nature & Waterfalls
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Nature & Waterfalls",
+  "description": "Waterfalls, mountains, forests and natural attractions in Cambodia."
+}
+
+### Category 2: Beaches & Islands
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Beaches & Islands",
+  "description": "Beautiful beaches, islands and coastal destinations in Cambodia."
+}
+
+### Category 3: Cultural Experiences
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Cultural Experiences",
+  "description": "Traditional villages, local culture, crafts and Cambodian heritage experiences."
+}
+
+### Category 4: Wildlife & Ecotourism
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Wildlife & Ecotourism",
+  "description": "Wildlife conservation, nature reserves and responsible ecotourism destinations."
+}
+
+### Set these IDs based on your POST category responses
+@natureId = 5
+@beachId = 6
+@cultureId = 7
+@wildlifeId = 8
+
+### 1. Kulen Mountain
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{natureId}},
+  "name": "Kulen Mountain",
+  "province": "Siem Reap",
+  "description": "Explore Phnom Kulen National Park, visit the sacred river of a thousand lingas and enjoy the beautiful waterfall.",
+  "estimatedCost": 20,
+  "imageUrl": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+}
+
+### 2. Kbal Chhay Waterfall
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{natureId}},
+  "name": "Kbal Chhay Waterfall",
+  "province": "Preah Sihanouk",
+  "description": "A popular natural waterfall surrounded by green forest, suitable for picnics and relaxing.",
+  "estimatedCost": 5,
+  "imageUrl": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9"
+}
+
+### 3. Tatai Waterfall
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{natureId}},
+  "name": "Tatai Waterfall",
+  "province": "Koh Kong",
+  "description": "Discover a beautiful waterfall surrounded by the Cardamom Mountains and tropical rainforest.",
+  "estimatedCost": 15,
+  "imageUrl": "https://images.unsplash.com/photo-1433086966358-54859d0ed716"
+}
+
+### 4. Koh Rong
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{beachId}},
+  "name": "Koh Rong",
+  "province": "Preah Sihanouk",
+  "description": "Enjoy white sandy beaches, clear turquoise water, snorkeling and island activities.",
+  "estimatedCost": 35,
+  "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+}
+
+### 5. Koh Rong Samloem
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{beachId}},
+  "name": "Koh Rong Samloem",
+  "province": "Preah Sihanouk",
+  "description": "A peaceful island destination with beautiful beaches, tropical scenery and relaxing seaside accommodation.",
+  "estimatedCost": 40,
+  "imageUrl": "https://images.unsplash.com/photo-1519046904884-53103b34b206"
+}
+
+### 6. Kep Beach
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{beachId}},
+  "name": "Kep Beach",
+  "province": "Kep",
+  "description": "Relax by the seaside, enjoy fresh seafood and explore the coastal atmosphere of Kep.",
+  "estimatedCost": 10,
+  "imageUrl": "https://images.unsplash.com/photo-1518837695005-2083093ee35b"
+}
+
+### 7. Kampong Phluk Floating Village
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{cultureId}},
+  "name": "Kampong Phluk Floating Village",
+  "province": "Siem Reap",
+  "description": "Explore a traditional stilt-house village on Tonle Sap Lake and learn about local fishing communities.",
+  "estimatedCost": 25,
+  "imageUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+}
+
+### 8. Koh Dach
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{cultureId}},
+  "name": "Koh Dach",
+  "province": "Phnom Penh",
+  "description": "Visit Silk Island to experience traditional silk weaving, local villages and peaceful countryside.",
+  "estimatedCost": 15,
+  "imageUrl": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"
+}
+
+### 9. Battambang Bamboo Train
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{cultureId}},
+  "name": "Battambang Bamboo Train",
+  "province": "Battambang",
+  "description": "Experience a unique local railway ride through the Cambodian countryside.",
+  "estimatedCost": 10,
+  "imageUrl": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8"
+}
+
+### 10. Phnom Tamao Wildlife Rescue Center
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{wildlifeId}},
+  "name": "Phnom Tamao Wildlife Rescue Center",
+  "province": "Takeo",
+  "description": "Learn about wildlife rescue, animal rehabilitation and conservation efforts in Cambodia.",
+  "estimatedCost": 15,
+  "imageUrl": "https://images.unsplash.com/photo-1535338454770-8be927b5a00b"
+}
+
+### 11. Mondulkiri Elephant Sanctuary
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{wildlifeId}},
+  "name": "Mondulkiri Elephant Sanctuary",
+  "province": "Mondulkiri",
+  "description": "Experience responsible elephant conservation and discover the natural forests of Mondulkiri.",
+  "estimatedCost": 50,
+  "imageUrl": "https://images.unsplash.com/photo-1551316679-9c6ae9dec224"
+}
+
+### 12. Chi Phat Ecotourism Community
+POST {{baseUrl}}/places
+Content-Type: application/json
+
+{
+  "categoryId": {{wildlifeId}},
+  "name": "Chi Phat Ecotourism Community",
+  "province": "Koh Kong",
+  "description": "Explore the Cardamom Mountains through community-based ecotourism, forest trails and outdoor activities.",
+  "estimatedCost": 30,
+  "imageUrl": "https://images.unsplash.com/photo-1448375240586-882707db888b"
 }
