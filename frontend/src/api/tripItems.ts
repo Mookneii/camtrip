@@ -1,5 +1,4 @@
-
-import { http } from './http'
+import { backendHttp } from './http'
 
 export interface TripItem {
   id: number
@@ -8,19 +7,20 @@ export interface TripItem {
   visitDate: string
   visitOrder: number
   estimatedCost: number
-  notes: string
+  notes: string | null
 }
 
-export function getTripItems(): Promise<TripItem[]> {
-  return http.get<TripItem[]>('/tripItems')
-}
+export type CreateTripItemInput = Omit<TripItem, 'id'>
 
 export function getTripItemsByTripId(tripId: number): Promise<TripItem[]> {
-  return http.get<TripItem[]>(`/tripItems?tripId=${tripId}`)
+  return backendHttp.get<TripItem[]>(`/trips/${tripId}/items`)
 }
 
-export function createTripItem(
-  data: Omit<TripItem, 'id'>,
-): Promise<TripItem> {
-  return http.post<TripItem>('/tripItems', data)
+export function createTripItem(data: CreateTripItemInput): Promise<TripItem> {
+  const { tripId, ...item } = data
+  return backendHttp.post<TripItem>(`/trips/${tripId}/items`, item)
+}
+
+export function deleteTripItem(id: number): Promise<{ deleted: boolean }> {
+  return backendHttp.delete<{ deleted: boolean }>(`/trip-items/${id}`)
 }

@@ -10,7 +10,6 @@ CamTrip is a Cambodia travel discovery and manual budget itinerary planning appl
 - Vue Router
 - Pinia
 - NestJS, Prisma 7, and PostgreSQL
-- json-server for frontend resources that have not migrated
 - HTML and CSS
 
 ## Start the project
@@ -36,23 +35,9 @@ npx.cmd prisma migrate dev
 npm.cmd run start:dev
 ```
 
-The API runs on port `3001` and uses the contract prefix `/api`. Do not commit either `.env` file. No seed script is configured yet.
+The API runs on port `3001` and uses the contract prefix `/api`. Set a random `JWT_SECRET` of at least 32 characters in `api/.env`. Do not commit either `.env` file. No seed script is configured yet.
 
-### 3. Start json-server for remaining prototype resources
-
-In another terminal, from `frontend/`:
-
-```powershell
-npm.cmd run api
-```
-
-json-server continues to run at:
-
-http://localhost:3000
-
-It serves trips, trip items, and users from `db.json`. Places and categories now come from NestJS.
-
-### 4. Start the Vue frontend
+### 3. Start the Vue frontend
 
 In another terminal, from `frontend/`:
 
@@ -68,22 +53,16 @@ Vite runs on port `5173`. Set `VITE_API_BASE_URL` to the NestJS origin if needed
 
 - `GET /api/categories`
 - `GET /api/categories/:id`
-- `POST /api/categories`
+- `POST /api/categories` (ADMIN token)
 - `GET /api/places` (optional `province`, `categoryId`, and `search` filters)
 - `GET /api/places/:id`
-- `POST /api/places`
-- `POST /api/auth/register` (creates a TRAVELER account)
-- `POST /api/auth/login` (checks credentials and returns the account profile)
+- `POST /api/places` (ADMIN token)
+- `POST /api/auth/register` (creates a TRAVELER account and returns a JWT)
+- `POST /api/auth/login` (verifies credentials and returns a JWT)
+- `GET|POST /api/trips`, `GET|PATCH|DELETE /api/trips/:id` (JWT; owner only, ADMIN can manage any trip)
+- `GET|POST /api/trips/:id/items`, `DELETE /api/trip-items/:id` (JWT; trip owner only, ADMIN can manage any trip)
 
-Place responses include category information. Category and place POST requests write to PostgreSQL. Use the examples in `request.http`; create a category before adding a place that refers to its ID. Passwords are stored as scrypt hashes.
-
-## Frontend prototype resources
-
-The old json-server (port 3000) continues to serve:
-
-- GET /trips
-- GET /tripItems
-- GET /users
+See [API access contract](docs/API_CONTRACT.md) for authentication, role, and 403 behavior. Place responses include category information. Category and place POST requests write to PostgreSQL. Use the examples in `request.http`; create a category before adding a place that refers to its ID. Passwords use argon2id; existing scrypt hashes are upgraded on successful login.
 
 ## Main Features
 
@@ -92,7 +71,6 @@ The old json-server (port 3000) continues to serve:
 - View destination details.
 - View existing trips.
 - Create trips with form validation.
-- Manage mock API data using json-server.
 
 ## Project Structure
 
@@ -118,10 +96,7 @@ db.json
 
 ```bash
 npm.cmd run dev
-npm.cmd run api
 npm.cmd run type-check
 npm.cmd run build
 npm.cmd run test:unit
 ```
-
-Authentication, authorization, and the remaining API resources are future M2 work.

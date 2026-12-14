@@ -1,5 +1,5 @@
 
-import { http } from './http'
+import { backendHttp } from './http'
 
 export interface Trip {
   id: number
@@ -11,14 +11,16 @@ export interface Trip {
   createdAt: string
 }
 
+export type CreateTripInput = Pick<Trip, 'title' | 'startDate' | 'endDate' | 'budget'>
+
 export function getTrips(): Promise<Trip[]> {
-  return http.get<Trip[]>('/trips')
+  return backendHttp.get<Trip[]>('/trips')
 }
 
 export function getTripById(id: number): Promise<Trip> {
-  return http.get<Trip>(`/trips/${id}`)
+  return backendHttp.get<Trip>(`/trips/${id}`)
 }
 
-export function createTrip(data: Omit<Trip, 'id'>): Promise<Trip> {
-  return http.post<Trip>('/trips', data)
+export function createTrip(data: CreateTripInput): Promise<Trip> {
+  return backendHttp.post<Trip>('/trips', data)
 }
